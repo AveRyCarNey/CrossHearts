@@ -7,6 +7,12 @@
    #292831 Casi negro       — texto principal
    ============================================================ */
 
+/* --- Prevenir scroll horizontal en móvil --- */
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
 /* --- Variables de color --- */
 :root {
     --tw-peach:  #fbbbad;
@@ -15,6 +21,7 @@
     --tw-navy:   #333f58;
     --tw-dark:   #292831;
 }
+
 
 /* ============================================================
    Sombras / Glows (adaptadas a paleta cálida-clara)
@@ -308,10 +315,11 @@
     pointer-events: none;
     z-index: 20;
 }
-.msg-sticker-container.top-left    { top: calc(var(--sticker-size,64px)*-0.3); left: calc(var(--sticker-size,64px)*-0.3); }
-.msg-sticker-container.top-right   { top: calc(var(--sticker-size,64px)*-0.3); right: calc(var(--sticker-size,64px)*-0.3); }
-.msg-sticker-container.bottom-left { bottom: calc(var(--sticker-size,64px)*-0.3); left: calc(var(--sticker-size,64px)*-0.3); }
-.msg-sticker-container.bottom-right{ bottom: calc(var(--sticker-size,64px)*-0.3); right: calc(var(--sticker-size,64px)*-0.3); }
+.msg-sticker-container.top-left    { top: -8px; left: -8px; }
+.msg-sticker-container.top-right   { top: -8px; right: -8px; }
+.msg-sticker-container.bottom-left { bottom: -8px; left: -8px; }
+.msg-sticker-container.bottom-right{ bottom: -8px; right: -8px; }
+
 
 /* ============================================================
    Canvas de partículas de fondo

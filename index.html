@@ -348,7 +348,7 @@
                     </button>
                 </div>
                 <!-- Congratulation cards grid -->
-                <div id="guestbook-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <div id="guestbook-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <!-- Cards dynamically rendered in app.js -->
                 </div>
             </section>
@@ -870,7 +870,7 @@
                 </svg>
             </button>
             <div class="text-center space-y-1 mb-5">
-                <h3 id="modal-congrats-title" class="text-2xl font-bold text-neon-pink">Felicitar a la Pareja</h3>
+                <h3 id="modal-congrats-title" class="text-2xl font-bold text-neon-pink">Crear nota</h3>
                 <p id="modal-congrats-desc" class="text-xs text-neon-cream/60">Tu mensaje se enviará para moderación
                     antes de aparecer en el
                     muro.</p>
@@ -934,16 +934,18 @@
                             Vivo</p>
                         <!-- overflow-visible es crítico para el desbordamiento del sticker -->
                         <div id="card-live-preview"
-                            class="min-h-[220px] h-auto w-full relative p-6 pb-8 flex flex-col justify-between overflow-visible bg-neon-navy rounded-2xl border transition-all duration-300"
+                            class="min-h-[144px] sm:min-h-[160px] h-auto w-full relative p-5 flex flex-row items-center gap-4 overflow-hidden bg-neon-navy rounded-2xl border transition-all duration-300"
                             style="background-color: rgba(23,23,23,0.8); border-color: rgba(255,23,202,0.3);">
                             <div id="preview-sticker-container"
                                 class="absolute w-16 h-16 pointer-events-none transition-all duration-300 hidden z-20">
                                 <img id="preview-sticker-img" src="" alt="Sticker" class="w-full h-full object-contain">
                             </div>
-                            <p id="preview-text" class="break-words select-none font-sans text-sm italic opacity-50"
-                                style="color: #fff6fd;">"Escribe tu mensaje para ver la previsualización aquí..."</p>
-                            <span id="preview-author" class="text-xs font-bold uppercase tracking-wider mt-4 block"
-                                style="color: #ff17ca;">Nombre del Invitado</span>
+                            <div class="flex flex-col justify-between min-h-[104px] sm:min-h-[120px] h-full flex-1 min-w-0">
+                                <p id="preview-text" class="break-words select-none font-sans text-sm italic opacity-50 leading-snug"
+                                    style="color: #fff6fd;">"Escribe tu mensaje para ver la previsualización aquí..."</p>
+                                <span id="preview-author" class="text-xs font-bold uppercase tracking-wider mt-2 block truncate"
+                                    style="color: #ff17ca;">Nombre del Invitado</span>
+                            </div>
                         </div>
                         <p class="text-[10px] text-neon-cream/30 text-center">La vista previa se actualiza en tiempo
                             real mientras completas el formulario.</p>
@@ -1069,7 +1071,7 @@
 
                     <button type="submit" id="modal-congrats-submit"
                         class="w-full py-3 rounded-xl bg-neon-pink text-white font-bold hover:brightness-110 transition shadow-neon-pink-glow cursor-pointer text-sm tracking-wide mt-2">
-                        Enviar Felicitación
+                        Enviar nota
                     </button>
                 </div>
 

@@ -946,22 +946,37 @@ function createGuestbookCardElement(c, index = 0) {
         }
     }
 
-    itemEl.className = `min-h-[220px] h-auto p-6 pb-8 rounded-2xl border relative flex flex-col justify-between overflow-visible transition-all duration-300 shadow-lg animate-fade-in`;
+    itemEl.className = `min-h-[144px] sm:min-h-[160px] h-auto w-full p-5 rounded-2xl border relative flex flex-row items-center gap-4 overflow-hidden transition-all duration-300 shadow-lg animate-fade-in`;
     itemEl.style.cssText = bgStyle;
     itemEl.style.animationDelay = `${index * 80}ms`;
 
+    // En layout horizontal el sticker está en posición absoluta en la esquina,
+    // el texto ocupa la zona izquierda y respeta el espacio del sticker si está a la derecha.
+    const stickerExists = c.sticker_id && c.sticker_id !== 'none' && stickerHTML !== '';
+    const stickerSize = c.sticker_size || 64;
+    const reservedRight = (stickerExists && (corner === 'top-right' || corner === 'bottom-right'))
+        ? `padding-right: ${Math.round(stickerSize * 0.85)}px;`
+        : '';
+    const reservedLeft = (stickerExists && (corner === 'top-left' || corner === 'bottom-left'))
+        ? `padding-left: ${Math.round(stickerSize * 0.85)}px;`
+        : '';
+
     itemEl.innerHTML = `
         ${stickerHTML}
-        <p class="break-words ${fontClass} ${fontSizeClass} leading-relaxed text-justify" style="color: ${textColor}; ${fontSizeStyle}">
-            "${c.message}"
-        </p>
-        <span class="text-xs font-bold uppercase tracking-wider mt-4 block" style="color: ${nameColor};">
-            ${c.guest_name}
-        </span>
+        <div class="flex flex-col justify-between min-h-[104px] sm:min-h-[120px] h-full flex-1 min-w-0" style="${reservedRight}${reservedLeft}">
+            <p class="break-words ${fontClass} ${fontSizeClass} leading-snug" style="color: ${textColor}; ${fontSizeStyle}">
+                "${c.message}"
+            </p>
+            <span class="text-xs font-bold uppercase tracking-wider mt-2 block truncate" style="color: ${nameColor};">
+                ${c.guest_name}
+            </span>
+        </div>
     `;
 
     return itemEl;
 }
+
+
 
 async function renderGuestbook() {
     if (loadedAssetsMemory.length === 0) {
@@ -997,9 +1012,9 @@ function updateGuestbookModalCopy() {
         descEl.textContent = 'Diseña la tarjeta igual que en el muro. Se guardará directamente en su Zona Privada.';
         submitBtn.textContent = 'Guardar en Zona Privada';
     } else {
-        titleEl.textContent = 'Felicitar a la Pareja';
+        titleEl.textContent = 'Crear nota';
         descEl.textContent = 'Tu mensaje se enviará para moderación antes de aparecer en el muro.';
-        submitBtn.textContent = 'Enviar Felicitación';
+        submitBtn.textContent = 'Enviar nota';
     }
 }
 
@@ -2124,18 +2139,23 @@ async function loadAdminPendingMessages() {
 
         // Renderizar las tarjetas con su personalización nativa usando la misma función del muro
         pendingMessages.forEach((item, index) => {
+            const cardWrapper = document.createElement('div');
+            cardWrapper.className = "flex flex-col gap-2 p-2 rounded-2xl border border-neon-blue/10 bg-neon-navy/5 backdrop-blur-sm";
+
             const card = createGuestbookCardElement(item, index);
+            card.classList.remove('shadow-lg'); // Evitar doble sombra
 
             const actionContainer = document.createElement('div');
-            actionContainer.className = "flex gap-2 mt-6 pt-3 border-t border-white/20 relative z-30";
+            actionContainer.className = "flex gap-2 relative z-30 px-1 pb-1";
 
             actionContainer.innerHTML = `
-                <button class="flex-1 py-1.5 text-xs rounded font-bold hover:brightness-110 transition cursor-pointer bg-[#fbbbad] text-[#292831]" onclick="handleApproveMessage('${item.id}')">Aceptar</button>
-                <button class="flex-1 py-1.5 text-xs rounded border border-[#ee8695] text-[#ee8695] hover:bg-[#ee8695] hover:text-white transition cursor-pointer" onclick="handleRejectMessage('${item.id}')">Rechazar</button>
+                <button class="flex-1 py-2 text-xs rounded font-bold hover:brightness-110 transition cursor-pointer bg-[#fbbbad] text-[#292831]" onclick="handleApproveMessage('${item.id}')">Aceptar</button>
+                <button class="flex-1 py-2 text-xs rounded border border-[#ee8695] text-[#ee8695] hover:bg-[#ee8695] hover:text-white transition cursor-pointer" onclick="handleRejectMessage('${item.id}')">Rechazar</button>
             `;
 
-            card.appendChild(actionContainer);
-            container.appendChild(card);
+            cardWrapper.appendChild(card);
+            cardWrapper.appendChild(actionContainer);
+            container.appendChild(cardWrapper);
         });
     } catch (e) {
         console.error("Error al cargar pendientes de moderación:", e);
@@ -2227,18 +2247,23 @@ async function loadAdminApprovedMessages() {
     container.innerHTML = '';
 
     publicMessages.forEach((msg, index) => {
+        const cardWrapper = document.createElement('div');
+        cardWrapper.className = "flex flex-col gap-2 p-2 rounded-2xl border border-neon-blue/10 bg-neon-navy/5 backdrop-blur-sm w-full";
+
         const card = createGuestbookCardElement(msg, index);
+        card.classList.remove('shadow-lg'); // Evitar doble sombra
 
         const actionContainer = document.createElement('div');
-        actionContainer.className = "mt-6 pt-3 border-t border-white/20 relative z-30 text-center";
+        actionContainer.className = "relative z-30 text-center px-1 pb-1 w-full";
         actionContainer.innerHTML = `
-            <button onclick="handleDeleteApprovedMessage('${msg.id}')" class="text-xs border border-rose-500/80 text-rose-500 bg-black/40 backdrop-blur-sm px-4 py-1.5 rounded hover:bg-rose-500 hover:text-white transition cursor-pointer font-bold tracking-wide shadow">
+            <button onclick="handleDeleteApprovedMessage('${msg.id}')" class="w-full text-xs border border-rose-500/80 text-rose-500 bg-black/40 backdrop-blur-sm py-2 rounded hover:bg-rose-500 hover:text-white transition cursor-pointer font-bold tracking-wide shadow">
                 Eliminar del Muro
             </button>
         `;
 
-        card.appendChild(actionContainer);
-        container.appendChild(card);
+        cardWrapper.appendChild(card);
+        cardWrapper.appendChild(actionContainer);
+        container.appendChild(cardWrapper);
     });
 }
 
@@ -2973,6 +2998,23 @@ function updateLivePreview() {
         previewText.style.fontSize = `${fontSize}px`;
         previewText.style.color = textColor;
         previewText.innerText = message;
+        // Añadir padding para que el texto y el nombre no queden tapados por el sticker
+        const wrapEl = previewText.parentElement;
+        if (wrapEl) {
+            if (sticker !== 'none') {
+                const reservedVal = `${Math.round(stickerSize * 0.85)}px`;
+                if (corner === 'top-right' || corner === 'bottom-right') {
+                    wrapEl.style.paddingRight = reservedVal;
+                    wrapEl.style.paddingLeft = '';
+                } else {
+                    wrapEl.style.paddingLeft = reservedVal;
+                    wrapEl.style.paddingRight = '';
+                }
+            } else {
+                wrapEl.style.paddingRight = '';
+                wrapEl.style.paddingLeft = '';
+            }
+        }
     }
 
     // C. Control del Nombre del Autor (Color independiente)
