@@ -1,0 +1,68 @@
+# ============================================================
+#  CrossHearts — .gitignore
+# ============================================================
+
+# --- Credenciales y archivos sensibles ---
+BD password.txt
+*.env
+.env
+.env.*
+secrets.*
+*password*
+*passcode*
+*credentials*
+
+# --- Archivos de trabajo temporales / borradores ---
+*.txt
+!README.md
+neon-blink.txt
+Colors JSON.txt
+twilight-5.txt
+
+# --- Imágenes sueltas en la raíz (artefactos de generación) ---
+*.webp
+*.jpg
+*.jpeg
+*.png
+!heart.png
+!sparkles.png
+!star.png
+
+# --- Python (Back-Remover) ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+*.log
+
+# --- Node / npm (por si se añade tooling en el futuro) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+yarn.lock
+.npm
+
+# --- Editores e IDEs ---
+.vscode/
+.idea/
+*.suo
+*.user
+*.sln.docstates
+*.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Vercel / CI ---
+.vercel
+.output/
+.cache/

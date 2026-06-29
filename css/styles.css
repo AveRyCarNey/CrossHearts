@@ -1,0 +1,529 @@
+/* ============================================================
+   CrossHearts — Paleta Twilight-5 (Modo Claro)
+   #fbbbad Melocotón claro  — fondo principal
+   #ee8695 Rosa coral       — acento primario
+   #4a7a96 Azul acero       — acento secundario
+   #333f58 Azul marino      — superficies profundas
+   #292831 Casi negro       — texto principal
+   ============================================================ */
+
+/* --- Variables de color --- */
+:root {
+    --tw-peach:  #fbbbad;
+    --tw-rose:   #ee8695;
+    --tw-steel:  #4a7a96;
+    --tw-navy:   #333f58;
+    --tw-dark:   #292831;
+}
+
+/* ============================================================
+   Sombras / Glows (adaptadas a paleta cálida-clara)
+   ============================================================ */
+.shadow-neon-pink-glow {
+    box-shadow: 0 0 14px rgba(238, 134, 149, 0.25), 0 0 28px rgba(238, 134, 149, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.shadow-neon-pink-glow:hover {
+    box-shadow: 0 0 20px rgba(238, 134, 149, 0.45), 0 0 40px rgba(238, 134, 149, 0.2);
+}
+
+.shadow-neon-blue-glow {
+    box-shadow: 0 0 14px rgba(74, 122, 150, 0.2), 0 0 28px rgba(74, 122, 150, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.shadow-neon-blue-glow:hover {
+    box-shadow: 0 0 20px rgba(74, 122, 150, 0.4), 0 0 40px rgba(74, 122, 150, 0.15);
+}
+
+.shadow-neon-pink-text {
+    text-shadow: 0 1px 4px rgba(238, 134, 149, 0.45);
+}
+
+.shadow-neon-blue-text {
+    text-shadow: 0 1px 4px rgba(74, 122, 150, 0.4);
+}
+
+/* ============================================================
+   Animaciones
+   ============================================================ */
+@keyframes pulse-slow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.9; transform: scale(1.02); }
+}
+.animate-pulse-slow {
+    animation: pulse-slow 4s infinite ease-in-out;
+}
+
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+    animation: spin-slow 15s linear infinite;
+    animation-play-state: paused;
+}
+.playing .animate-spin-slow {
+    animation-play-state: running;
+}
+
+@keyframes music-bar-1 {
+    0%, 100% { height: 4px; }
+    50%      { height: 16px; }
+}
+@keyframes music-bar-2 {
+    0%, 100% { height: 10px; }
+    50%      { height: 4px; }
+}
+@keyframes music-bar-3 {
+    0%, 100% { height: 6px; }
+    50%      { height: 12px; }
+}
+.animate-music-bar-1 { animation: music-bar-1 0.8s ease infinite; }
+.animate-music-bar-2 { animation: music-bar-2 0.6s ease infinite; }
+.animate-music-bar-3 { animation: music-bar-3 0.7s ease infinite; }
+
+#floating-music-bar.paused span span {
+    animation-play-state: paused;
+    height: 4px;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fade-in 0.4s ease-out forwards;
+}
+
+/* Corazones flotantes */
+@keyframes heart-float {
+    0%   { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.5; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(-10vh) scale(1) rotate(360deg); opacity: 0; }
+}
+.ambient-heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 1.5rem;
+    animation: heart-float 15s linear infinite;
+    color: #ee8695;
+    user-select: none;
+    pointer-events: none;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+.animate-spin { animation: spin linear infinite; }
+
+/* ============================================================
+   Scrollbars
+   ============================================================ */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(238, 134, 149, 0.35) rgba(74, 122, 150, 0.08);
+}
+.scrollbar-thin::-webkit-scrollbar-track { background: rgba(74, 122, 150, 0.08); }
+.scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(238, 134, 149, 0.35);
+    border-radius: 3px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgba(238, 134, 149, 0.55); }
+
+/* ============================================================
+   Notas Virtuales — Sobres y Adhesivos
+   ============================================================ */
+.envelope-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    cursor: pointer;
+    perspective: 1000px;
+}
+.envelope-card:hover {
+    transform: translateY(-8px) scale(1.02) rotate(1deg);
+}
+
+.envelope-paper {
+    background: #fff8f5;   /* papel cálido */
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(41, 40, 49, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+.seal-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+    background: #ee8695;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(41, 40, 49, 0.18);
+    border: 2px solid #fff8f5;
+}
+
+.sticky-note-card {
+    background: rgba(238, 134, 149, 0.08);
+    border: 1px solid rgba(238, 134, 149, 0.25);
+    border-top: 12px solid #ee8695;
+    box-shadow: 0 4px 10px rgba(41, 40, 49, 0.12);
+    transform: rotate(-1deg);
+    transition: all 0.3s ease;
+}
+.sticky-note-card:nth-child(even) {
+    transform: rotate(1deg);
+    border-top-color: #4a7a96;
+}
+.sticky-note-card:hover {
+    transform: translateY(-5px) rotate(0deg);
+    box-shadow: 0 8px 15px rgba(238, 134, 149, 0.18);
+}
+
+/* ============================================================
+   Galería — Polaroids
+   ============================================================ */
+.polaroid-frame {
+    background: #fff8f5;
+    padding: 10px 10px 20px 10px;
+    border-radius: 4px;
+    box-shadow: 0 6px 14px rgba(41, 40, 49, 0.14);
+    color: #292831;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.polaroid-caption {
+    flex: 1 1 auto;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    line-height: 1.35;
+}
+.polaroid-frame:hover {
+    transform: translateY(-4px) rotate(2deg);
+    box-shadow: 0 12px 22px rgba(41, 40, 49, 0.2);
+}
+
+/* ============================================================
+   Chat Privado
+   ============================================================ */
+.contact-chat-panel {
+    display: flex;
+    flex-direction: column;
+    height: 480px;
+    border: 1px solid rgba(238, 134, 149, 0.3);
+    border-radius: 1rem;
+    background: rgba(251, 186, 173, 0.25);
+    overflow: hidden;
+}
+.contact-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.contact-bubble {
+    max-width: 80%;
+    padding: 0.65rem 0.85rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    word-break: break-word;
+}
+.contact-bubble.emilys {
+    align-self: flex-end;
+    background: #ee8695;
+    color: #fff;
+    border-bottom-right-radius: 0.25rem;
+}
+.contact-bubble.wulliber {
+    align-self: flex-start;
+    background: #4a7a96;
+    color: #fff;
+    border-bottom-left-radius: 0.25rem;
+}
+.contact-bubble .contact-time {
+    display: block;
+    font-size: 0.65rem;
+    opacity: 0.75;
+    margin-top: 0.35rem;
+}
+
+.contact-picker {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+    gap: 0.5rem;
+    max-height: 120px;
+    overflow-y: auto;
+    padding: 0.5rem;
+    background: rgba(74, 122, 150, 0.06);
+    border-radius: 0.5rem;
+}
+.contact-picker-item {
+    cursor: pointer;
+    border: 1px solid rgba(238, 134, 149, 0.22);
+    border-radius: 0.5rem;
+    padding: 0.25rem;
+    background: #fff8f5;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.contact-picker-item:hover {
+    transform: scale(1.05);
+    border-color: #ee8695;
+}
+
+/* ============================================================
+   Fuentes (mapeo para tarjetas)
+   ============================================================ */
+.font-sans    { font-family: 'Inter', sans-serif; }
+.font-serif   { font-family: 'Playfair Display', serif; }
+.font-script  { font-family: 'Great Vibes', cursive; font-size: 1.25rem; line-height: 1.4; }
+
+/* ============================================================
+   Tarjetas del Libro de Invitados
+   ============================================================ */
+.guest-card-preview {
+    position: relative;
+    overflow: visible;
+}
+
+.msg-sticker-container {
+    position: absolute;
+    pointer-events: none;
+    z-index: 20;
+}
+.msg-sticker-container.top-left    { top: calc(var(--sticker-size,64px)*-0.3); left: calc(var(--sticker-size,64px)*-0.3); }
+.msg-sticker-container.top-right   { top: calc(var(--sticker-size,64px)*-0.3); right: calc(var(--sticker-size,64px)*-0.3); }
+.msg-sticker-container.bottom-left { bottom: calc(var(--sticker-size,64px)*-0.3); left: calc(var(--sticker-size,64px)*-0.3); }
+.msg-sticker-container.bottom-right{ bottom: calc(var(--sticker-size,64px)*-0.3); right: calc(var(--sticker-size,64px)*-0.3); }
+
+/* ============================================================
+   Canvas de partículas de fondo
+   ============================================================ */
+#antigravity-canvas,
+#antigravity-particles-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background: transparent;
+}
+
+#antigravity-particles-canvas {
+    z-index: 1;
+}
+
+/* ============================================================
+   Colage Polaroid — Layout Responsivo
+   ============================================================ */
+.collage-card {
+    position: absolute;
+    background: #fff8f5;
+    padding: 8px 8px 24px 8px;
+    box-shadow: 0 20px 25px -5px rgba(41, 40, 49, 0.14), 0 10px 10px -5px rgba(41, 40, 49, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border-radius: 4px;
+}
+.collage-card:hover {
+    transform: rotate(0deg) scale(1.05) !important;
+    z-index: 50 !important;
+    box-shadow: 0 25px 50px -12px rgba(41, 40, 49, 0.22);
+}
+.collage-card-1 { width: 144px; left: 8px;   top: 8px;  transform: rotate(-8deg); z-index: 10; }
+.collage-card-2 { width: 144px; right: 8px;  top: 40px; transform: rotate(8deg);  z-index: 30; }
+.collage-card-3 { width: 144px; left: 50%;   transform: translateX(-50%) rotate(-3deg); bottom: 8px; z-index: 20; }
+
+@media (min-width: 768px) {
+    .collage-card           { padding: 12px 12px 32px 12px; }
+    .collage-card-1         { width: 208px; left: -48px; top: -32px; transform: rotate(-12deg); }
+    .collage-card-2         { width: 208px; right: -48px; top: 24px; transform: rotate(12deg); }
+    .collage-card-3         { width: 208px; left: 22%; transform: rotate(-4deg); bottom: -16px; }
+}
+
+/* ============================================================
+   Overrides de modo claro para elementos con fondo oscuro
+   ============================================================ */
+
+/* Nav: fondo rosa claro (#fbbbad) */
+nav {
+    background-color: #fbbbad !important;
+    border-bottom-color: rgba(238, 134, 149, 0.35) !important;
+}
+
+/* Footer */
+footer {
+    background-color: #fbbbad !important;
+    border-top-color: rgba(238, 134, 149, 0.2) !important;
+    color: rgba(41, 40, 49, 0.5) !important;
+}
+
+/* Contenedor de vistas: fondo neutro translúcido sobre el blanco del body */
+#app-container {
+    /* heredado del body */
+}
+
+/* Cards de estadísticas y módulos admin con borde azul acero */
+.border-neon-blue\/20 { border-color: rgba(74, 122, 150, 0.22) !important; }
+.border-neon-blue\/30 { border-color: rgba(74, 122, 150, 0.32) !important; }
+.border-neon-pink\/20 { border-color: rgba(238, 134, 149, 0.22) !important; }
+.border-neon-pink\/30 { border-color: rgba(238, 134, 149, 0.32) !important; }
+.border-neon-pink\/10 { border-color: rgba(238, 134, 149, 0.12) !important; }
+.border-neon-cream\/10{ border-color: rgba(41, 40, 49, 0.1) !important; }
+.border-neon-cream\/20{ border-color: rgba(41, 40, 49, 0.18) !important; }
+.border-neon-cream\/30{ border-color: rgba(41, 40, 49, 0.25) !important; }
+
+/* Textos secundarios / opacidades */
+.text-neon-cream\/60  { color: rgba(41, 40, 49, 0.62) !important; }
+.text-neon-cream\/50  { color: rgba(41, 40, 49, 0.52) !important; }
+.text-neon-cream\/40  { color: rgba(41, 40, 49, 0.42) !important; }
+.text-neon-cream\/80  { color: rgba(41, 40, 49, 0.82) !important; }
+.text-neon-cream\/70  { color: rgba(41, 40, 49, 0.72) !important; }
+.text-neon-cream\/30  { color: rgba(41, 40, 49, 0.32) !important; }
+
+/* Barra flotante de música */
+#floating-music-bar {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border-color: rgba(74, 122, 150, 0.28) !important;
+}
+
+/* Vinilo: el fondo oscuro permanece para dar contraste visual */
+#vinyl-disc,
+#floating-vinyl-disc {
+    background-color: #333f58 !important;
+    border-color: rgba(41, 40, 49, 0.3) !important;
+}
+
+/* Inputs y selects: fondo cálido claro */
+input[type="text"],
+input[type="password"],
+input[type="url"],
+input[type="email"],
+textarea,
+select {
+    background-color: #fff8f5 !important;
+    color: #292831 !important;
+    border-color: rgba(74, 122, 150, 0.25) !important;
+}
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="url"]:focus,
+input[type="email"]:focus,
+textarea:focus,
+select:focus {
+    border-color: #ee8695 !important;
+}
+
+/* Barra de progreso del reproductor */
+#track-progress-bar { background-color: #ee8695 !important; }
+#track-progress-container { background-color: rgba(74, 122, 150, 0.12) !important; }
+
+/* Botón de play principal */
+#btn-player-toggle,
+#floating-music-play {
+    background-color: #ee8695 !important;
+    color: #fff !important;
+}
+
+
+
+/* Botón cerrar sesión */
+#btn-admin-logout {
+    border-color: #ee8695 !important;
+    color: #ee8695 !important;
+}
+
+/* Línea separadora de tabs */
+.border-neon-cream\/10 { border-color: rgba(41, 40, 49, 0.1) !important; }
+
+/* Contadores del hero (días, horas…) */
+.bg-neon-navy\/95 {
+    background-color: transparent !important;
+}
+
+/* Botones de acción principales */
+.bg-neon-pink {
+    background-color: #ee8695 !important;
+}
+.text-neon-navy {
+    color: #ffffff !important;
+}
+.bg-neon-blue {
+    background-color: #4a7a96 !important;
+}
+.text-neon-blue {
+    color: #4a7a96 !important;
+}
+.text-neon-pink {
+    color: #ee8695 !important;
+}
+
+/* Hover: bg-neon-pink/10, bg-neon-blue/10 */
+.hover\:bg-neon-pink\/10:hover { background-color: rgba(238,134,149,0.1) !important; }
+.hover\:bg-neon-blue\/10:hover { background-color: rgba(74,122,150,0.1) !important; }
+.hover\:bg-neon-cream\/10:hover{ background-color: rgba(41,40,49,0.07) !important; }
+
+/* Dots del carrusel */
+.bg-neon-cream\/10 { background-color: rgba(41,40,49,0.08) !important; }
+.bg-neon-cream\/20 { background-color: rgba(41,40,49,0.14) !important; }
+
+/* Modales: fondo overlay */
+#modal-login,
+#modal-congrats,
+#modal-letter,
+#modal-lightbox {
+    /* se mantienen sin cambio para los overlays de modales */
+}
+
+/* Caja interior del modal login y congrats */
+#modal-login > div,
+#modal-congrats > div {
+    background-color: #fff8f5 !important;
+    border-color: rgba(238, 134, 149, 0.3) !important;
+}
+
+/* Modal de la carta (letter) — ya tiene bg blanco warm */
+#letter-content-box {
+    background-color: #fff8f5 !important;
+}
+
+/* Tab activo: subrayado rosa coral */
+.border-neon-pink { border-color: #ee8695 !important; }
+.border-neon-blue  { border-color: #4a7a96 !important; }
+
+/* Panel del carrusel de Emilys */
+.max-w-2xl.mx-auto.p-1\.5 {
+    background: #ee8695 !important;
+}
+
+/* Dashed border para "sin pendientes" */
+.border-dashed.border-neon-cream\/20 {
+    border-color: rgba(41,40,49,0.14) !important;
+    color: rgba(41,40,49,0.38) !important;
+}
+
+/* Accent para checkboxes y ranges */
+.accent-neon-pink { accent-color: #ee8695 !important; }
+
+/* Botones con gradiente from-neon-blue to-neon-pink — texto siempre blanco */
+.from-neon-blue.to-neon-pink,
+.from-neon-pink.to-neon-blue {
+    color: #fff !important;
+}

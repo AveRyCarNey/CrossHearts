@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Primer Año | Emilys & WuLliBer</title>
+    <!-- Google Fonts: Inter (Sans), Playfair Display (Serif), Great Vibes (Handwriting) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@400;600;700&family=Roboto:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Fix #6: Precargar módulos ESM para reducir tiempo de carga del ShaderGradient -->
+    <link rel="modulepreload" href="https://esm.sh/react@18.3.1">
+    <link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/client">
+    <link rel="modulepreload" href="https://esm.sh/three@0.158.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css?v=2">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: {
+                            navy: '#ffffff',  // blanco — fondo principal
+                            blue: '#4a7a96',  // azul acero — acento secundario
+                            pink: '#ee8695',  // rosa coral — acento primario
+                            cream: '#292831'  // casi negro violáceo — texto
+                        },
+                        tw: {
+                            peach: '#fbbbad',
+                            rose: '#ee8695',
+                            steel: '#4a7a96',
+                            navy: '#333f58',
+                            dark: '#292831'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                        roboto: ['Roboto', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react-dom": "https://esm.sh/react-dom@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+        "three": "https://esm.sh/three@0.158.0",
+        "@react-three/fiber": "https://esm.sh/@react-three/fiber@8.15.12?deps=react@18.3.1,three@0.158.0",
+        "@shadergradient/react": "https://esm.sh/@shadergradient/react@2.4.20?deps=react@18.3.1,three@0.158.0,@react-three/fiber@8.15.12"
+      }
+    }
+    </script>
+    <script type="module">
+        import React from 'react';
+        import { createRoot } from 'react-dom/client';
+        import { ShaderGradient, ShaderGradientCanvas } from '@shadergradient/react';
+
+        function BackgroundShader() {
+            return React.createElement(
+                ShaderGradientCanvas,
+                {
+                    style: {
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100%',
+                        pointerEvents: 'none'
+                    }
+                },
+                React.createElement(ShaderGradient, {
+                    control: "props",
+                    animate: "on",
+                    axesHelper: "off",
+                    bgColor1: "#121212",
+                    bgColor2: "#121212",
+                    brightness: 0.9,
+                    cAzimuthAngle: 180,
+                    cDistance: 3.89,
+                    cPolarAngle: 80,
+                    cameraZoom: 9.1,
+                    color1: "#FFB7B2",
+                    color2: "#FF8E9A",
+                    color3: "#000020",
+                    destination: "onCanvas",
+                    embedMode: "off",
+                    envPreset: "lobby",
+                    format: "gif",
+                    fov: 30,
+                    frameRate: 10,
+                    gizmoHelper: "hide",
+                    grain: "off",
+                    lightType: "3d",
+                    pixelDensity: 1.5,
+                    positionX: 0,
+                    positionY: 0,
+                    positionZ: 0,
+                    range: "disabled",
+                    rangeEnd: 30.2,
+                    rangeStart: 0,
+                    reflection: 0.1,
+                    rotationX: 50,
+                    rotationY: 0,
+                    rotationZ: -60,
+                    shader: "defaults",
+                    type: "waterPlane",
+                    uAmplitude: 0,
+                    uDensity: 1.6,
+                    uFrequency: 0,
+                    uSpeed: 0.2,
+                    uStrength: 1.8,
+                    uTime: 8,
+                    wireframe: false
+                })
+            );
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('antigravity-canvas');
+            if (container) {
+                const root = createRoot(container);
+                root.render(React.createElement(BackgroundShader));
+            }
+        });
+    </script>
+</head>
+
+<body
+    class="bg-neon-navy text-neon-cream min-h-screen font-sans selection:bg-neon-pink selection:text-white flex flex-col">
+
+    <nav
+        class="p-4 bg-neon-navy/80 border-b border-neon-pink/30 backdrop-blur sticky top-0 z-50 flex justify-between items-center overflow-x-auto whitespace-nowrap gap-4 scrollbar-thin">
+        <span
+            class="font-bold text-lg tracking-wider text-neon-pink flex items-center gap-2 select-none cursor-pointer flex-shrink-0"
+            onclick="goToHome()">
+            <svg class="w-5 h-5 animate-pulse text-neon-pink" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            05.07
+        </span>
+        <div class="flex gap-2 sm:gap-4 text-xs sm:text-sm flex-shrink-0">
+            <button id="btn-login-trigger"
+                class="px-4 py-2 rounded bg-neon-pink text-neon-cream font-bold hover:opacity-90 transition cursor-pointer shadow-neon-pink-glow">Eres
+                Emilys?</button>
+        </div>
+    </nav>
+
+    <!-- Floating music bar on screen bottom-right -->
+    <div id="floating-music-bar"
+        class="hidden fixed bottom-4 right-4 z-50 flex items-center gap-3 bg-neon-navy/90 border border-neon-blue/30 pl-2 pr-4 py-2 rounded-full backdrop-blur shadow-neon-blue-glow max-w-sm transition-transform duration-300 hover:scale-[1.02] select-none">
+
+        <!-- Spinning Mini Vinyl -->
+        <div id="floating-vinyl-disc"
+            class="w-10 h-10 bg-neutral-900 rounded-full border border-neon-navy flex items-center justify-center relative overflow-hidden flex-shrink-0 transition-transform duration-1000 ease-in-out">
+            <div
+                class="w-3 h-3 bg-neon-pink rounded-full border border-neon-navy z-10 flex items-center justify-center shadow-sm">
+                <div class="w-0.5 h-0.5 bg-neon-navy rounded-full"></div>
+            </div>
+        </div>
+
+        <!-- Track Info -->
+        <div class="flex flex-col min-w-[80px] max-w-[140px] cursor-pointer" onclick="switchTab('playlist')">
+            <span id="floating-track-name" class="text-xs font-bold text-neon-cream truncate">Música Desactivada</span>
+            <span id="floating-track-artist" class="text-[10px] text-neon-pink truncate">-</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-1.5 border-l border-neon-blue/20 pl-2">
+            <!-- Prev Button -->
+            <button id="floating-music-prev" onclick="playPreviousSong()"
+                class="p-1 rounded-full text-neon-cream/70 hover:text-neon-pink hover:bg-neon-pink/10 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+                </svg>
+            </button>
+            <!-- Play/Pause Button -->
+            <button id="floating-music-play" onclick="togglePlayback()"
+                class="p-1.5 rounded-full bg-neon-pink text-neon-navy hover:scale-105 transition cursor-pointer shadow-md shadow-neon-pink/20">
+                <svg id="floating-play-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                </svg>
+                <svg id="floating-pause-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                </svg>
+            </button>
+            <!-- Next Button -->
+            <button id="floating-music-next" onclick="playNextSong()"
+                class="p-1 rounded-full text-neon-cream/70 hover:text-neon-pink hover:bg-neon-pink/10 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 18l8.5-6L6 6zm9-12h2v12h-2z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Canvas background particle animation -->
+    <div id="antigravity-canvas"></div>
+    <!-- Ambient falling hearts container -->
+    <div id="ambient-hearts-container" class="fixed inset-0 pointer-events-none z-[1] overflow-hidden"></div>
+
+    <main id="app-container" class="container mx-auto px-4 py-8 max-w-4xl flex-1 relative z-10">
+
+        <!-- ============================================== -->
+        <!-- VIEW: LOADING (visible by default) -->
+        <!-- ============================================== -->
+        <div id="view-loading" class="text-center py-20 flex flex-col items-center justify-center space-y-4">
+            <h1 class="text-4xl font-black mb-4 tracking-tight animate-pulse text-neon-pink">Cargando...</h1>
+            <div class="inline-block w-8 h-8 border-4 border-neon-pink border-t-transparent rounded-full animate-spin">
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VIEW: GUEST / PUBLIC (hidden by default) -->
+        <!-- ============================================== -->
+        <div id="view-guest" class="hidden space-y-8 animate-fade-in">
+            <!-- Navigation for tabs -->
+            <div
+                class="flex justify-start sm:justify-center border-b border-neon-cream/10 pb-3 mb-6 overflow-x-auto gap-2 scrollbar-thin">
+                <button onclick="switchTab('home')" id="tab-home"
+                    class="px-4 py-2 border-b-2 border-neon-pink text-neon-pink font-semibold text-sm cursor-pointer whitespace-nowrap transition duration-300">Inicio</button>
+
+                <button onclick="switchTab('gallery')" id="tab-gallery"
+                    class="px-4 py-2 border-b-2 border-transparent text-neon-cream/60 hover:text-neon-cream text-sm cursor-pointer whitespace-nowrap transition duration-300">Galería</button>
+                <button onclick="switchTab('guestbook')" id="tab-guestbook"
+                    class="px-4 py-2 border-b-2 border-transparent text-neon-cream/60 hover:text-neon-cream text-sm cursor-pointer whitespace-nowrap transition duration-300">Notas</button>
+                <button onclick="switchTab('playlist')" id="tab-playlist"
+                    class="px-4 py-2 border-b-2 border-transparent text-neon-cream/60 hover:text-neon-cream text-sm cursor-pointer whitespace-nowrap transition duration-300">Playlist</button>
+            </div>
+
+            <!-- Tab: Inicio -->
+            <section id="section-home" class="space-y-12">
+                <!-- Hero Section -->
+                <div
+                    class="text-center space-y-6 relative overflow-hidden py-12 px-6 rounded-2xl border border-neon-blue/20 bg-neon-navy/60 backdrop-blur-md shadow-neon-blue-glow">
+                    <!-- Subtle heart glow in background -->
+                    <div
+                        class="absolute -top-24 -left-24 w-48 h-48 bg-neon-pink/10 rounded-full blur-3xl pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute -bottom-24 -right-24 w-48 h-48 bg-neon-blue/10 rounded-full blur-3xl pointer-events-none">
+                    </div>
+
+                    <h2 class="text-5xl md:text-7xl font-extrabold tracking-widest text-neon-pink">
+                        CROSS HEARTS
+                    </h2>
+                    <p class="text-lg md:text-xl text-neon-cream/80 max-w-xl mx-auto italic font-light">
+                        "Nuestro primer año, y los que faltan. Feliz aniversario mi amor"
+                    </p>
+
+                    <!-- Countdown Counter -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-lg mx-auto pt-6">
+                        <div
+                            class="bg-neon-navy/95 border border-neon-pink/30 p-4 rounded-xl flex flex-col items-center">
+                            <span id="counter-days" class="text-3xl sm:text-4xl font-black text-neon-pink">00</span>
+                            <span class="text-xs uppercase tracking-wider text-neon-cream/50 mt-1">Días</span>
+                        </div>
+                        <div
+                            class="bg-neon-navy/95 border border-neon-pink/30 p-4 rounded-xl flex flex-col items-center">
+                            <span id="counter-hours" class="text-3xl sm:text-4xl font-black text-neon-pink">00</span>
+                            <span class="text-xs uppercase tracking-wider text-neon-cream/50 mt-1">Horas</span>
+                        </div>
+                        <div
+                            class="bg-neon-navy/95 border border-neon-pink/30 p-4 rounded-xl flex flex-col items-center">
+                            <span id="counter-minutes" class="text-3xl sm:text-4xl font-black text-neon-pink">00</span>
+                            <span class="text-xs uppercase tracking-wider text-neon-cream/50 mt-1">Minutos</span>
+                        </div>
+                        <div
+                            class="bg-neon-navy/95 border border-neon-pink/30 p-4 rounded-xl flex flex-col items-center">
+                            <span id="counter-seconds" class="text-3xl sm:text-4xl font-black text-neon-pink">00</span>
+                            <span class="text-xs uppercase tracking-wider text-neon-cream/50 mt-1">Segundos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collage / Poster Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center pt-4">
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-bold text-neon-pink">Nuestro primer año de aniversario</h3>
+                        <p class="text-neon-cream/80 leading-relaxed text-justify">
+                            Bienvenido a este espacio especial donde busco celebrar con mi novia, familiares y cercanos
+                            nuestro aniversario. Doy gracias a todos los buenos deseos y todo el apoyo que me han
+                            brindado desde que encontré al amor de mi vida.
+                        </p>
+                        <p class="text-neon-cream/80 leading-relaxed text-justify">
+                            Aquí se comparten recuerdos, notas, canciones que nos hacen recordar que la vida nos regala
+                            momentos hermosos, y me encantaría contagiar mi alegría con ustedes.
+                        </p>
+                        <p class="text-neon-pink font-semibold italic pt-2">
+                            Y Emilys, esto es para ti, te amo.
+                        </p>
+                        <div class="pt-2 flex gap-4">
+                            <button onclick="switchTab('gallery')"
+                                class="px-6 py-3 rounded-lg bg-neon-blue text-white font-bold hover:brightness-110 transition shadow-neon-blue-glow cursor-pointer">
+                                Ver Galería
+                            </button>
+                            <button onclick="switchTab('playlist')"
+                                class="px-6 py-3 rounded-lg bg-neon-pink text-white font-bold hover:brightness-110 transition shadow-neon-pink-glow cursor-pointer">
+                                Escuchar Playlist
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Collage Container -->
+                    <div id="home-collage-container"
+                        class="relative h-96 w-full flex items-center justify-center mt-6 md:mt-0">
+                        <!-- Polaroids dynamically loaded from gallery in app.js -->
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- Tab: Galería -->
+            <section id="section-gallery" class="hidden space-y-6">
+                <div class="text-center space-y-2">
+                    <h3 class="text-3xl font-black text-neon-pink">Nuestra Galería</h3>
+                    <p class="text-neon-cream/60">Imágenes que capturan nuestros instantes favoritos</p>
+                </div>
+                <!-- Photo Grid -->
+                <div id="gallery-container"
+                    class="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-6 items-start">
+                    <!-- Elements dynamically rendered in app.js -->
+                </div>
+            </section>
+
+            <!-- Tab: Libro de Invitados (Muro) -->
+            <section id="section-guestbook" class="hidden space-y-6">
+                <div
+                    class="flex flex-col sm:flex-row justify-between items-center gap-4 py-6 px-6 rounded-2xl border border-neon-blue/20 bg-neon-navy/60 backdrop-blur-md shadow-neon-blue-glow">
+                    <div class="text-center sm:text-left">
+                        <h3 class="text-3xl font-black text-neon-pink">Notas</h3>
+                        <p class="text-neon-cream/60 mt-1">¡Déjanos una felicitación por nuestro aniversario o dedicale
+                            una nota a esa persona especial!</p>
+                    </div>
+                    <button id="btn-open-congrats-modal"
+                        class="px-5 py-2.5 rounded-lg bg-neon-pink text-neon-cream font-bold hover:brightness-110 transition shadow-neon-pink-glow cursor-pointer">
+                        Crear nota
+                    </button>
+                </div>
+                <!-- Congratulation cards grid -->
+                <div id="guestbook-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <!-- Cards dynamically rendered in app.js -->
+                </div>
+            </section>
+
+            <!-- Tab: Playlist -->
+            <section id="section-playlist" class="hidden space-y-8">
+                <div class="text-center space-y-2">
+                    <h3 class="text-3xl font-black text-neon-pink">Playlist de Aniversario</h3>
+                    <p class="text-neon-cream/60">Canciones significativas para ambos</p>
+                </div>
+
+                <!-- Contenedor de la playlist pública de YouTube -->
+                <div id="yt-hidden-player"
+                    class="absolute top-0 left-[-9999px] w-[300px] h-[200px] pointer-events-none"></div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+
+                    <div
+                        class="md:col-span-1 bg-neon-navy/60 border border-neon-pink/30 p-6 rounded-2xl flex flex-col items-center text-center backdrop-blur-sm shadow-xl">
+
+                        <div id="vinyl-disc"
+                            class="w-40 h-40 bg-neutral-900 rounded-full border-4 border-neon-navy shadow-2xl flex items-center justify-center mb-6 relative transition-transform duration-1000 ease-in-out overflow-hidden">
+                            <div
+                                class="w-12 h-12 bg-neon-pink rounded-full border-4 border-neon-navy flex items-center justify-center z-10 shadow-md">
+                                <div class="w-2 h-2 bg-neon-navy rounded-full"></div>
+                            </div>
+                        </div>
+
+                        <h3 id="current-track-title"
+                            class="font-bold text-lg text-neon-cream tracking-wide line-clamp-1">Ninguna canción
+                            seleccionada</h3>
+                        <p id="current-track-artist"
+                            class="text-xs text-neon-pink uppercase tracking-widest mb-6 font-medium">-</p>
+
+                        <div class="flex items-center gap-6 mb-4">
+                            <button onclick="playPreviousSong()"
+                                class="text-neon-cream/70 hover:text-neon-pink transition cursor-pointer">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+                                </svg>
+                            </button>
+                            <button id="btn-player-toggle" onclick="togglePlayback()"
+                                class="w-12 h-12 bg-neon-pink text-neon-navy rounded-full flex items-center justify-center font-bold hover:scale-105 transition cursor-pointer shadow-lg shadow-neon-pink/20">
+                                <svg id="play-svg-icon" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                            </button>
+                            <button onclick="playNextSong()"
+                                class="text-neon-cream/70 hover:text-neon-pink transition cursor-pointer">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M6 18l8.5-6L6 6zm9-12h2v12h-2z" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="w-full flex items-center gap-2 text-[10px] font-mono text-neon-cream/50">
+                            <span id="track-time-current">00:00</span>
+                            <div id="track-progress-container" onclick="seekTrack(event)"
+                                class="flex-1 bg-neon-cream/10 h-1.5 rounded-full relative cursor-pointer group">
+                                <div id="track-progress-bar"
+                                    class="bg-neon-pink h-full w-0 rounded-full transition-all duration-100"></div>
+                            </div>
+                            <span id="track-time-total">00:00</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="md:col-span-2 bg-neon-navy/40 border border-neon-blue/20 rounded-2xl p-6 backdrop-blur-sm flex flex-col md:h-[380px] h-auto">
+                        <h4 class="font-bold text-sm uppercase tracking-wider text-neon-cream/60 mb-4">Lista de
+                            canciones de la relación</h4>
+                        <div id="public-playlist-container"
+                            class="space-y-2 overflow-y-auto pr-2 flex-1 scrollbar-thin">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de Recomendaciones de los Invitados -->
+                <div class="mt-8 bg-neon-navy/60 border border-neon-blue/30 p-6 rounded-2xl backdrop-blur-sm">
+                    <h4 class="font-bold text-lg text-neon-pink mb-2">Quieres recomendarnos una canción?</h4>
+                    <p class="text-xs text-neon-cream/60 mb-4">Aparecerá en el panel de WuLliBer para su revisión antes
+                        de sumarse a la banda sonora.</p>
+                    <form id="form-recommend-song" onsubmit="handleRecommendSong(event)"
+                        class="grid md:grid-cols-3 gap-4 items-end">
+                        <div>
+                            <label
+                                class="block text-[10px] uppercase tracking-wider text-neon-cream/50 mb-1">Título</label>
+                            <input type="text" id="rec-title" required
+                                class="w-full bg-neon-navy border border-neon-cream/10 rounded p-2 text-sm text-neon-cream focus:border-neon-pink outline-none">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[10px] uppercase tracking-wider text-neon-cream/50 mb-1">Artista</label>
+                            <input type="text" id="rec-artist" required
+                                class="w-full bg-neon-navy border border-neon-cream/10 rounded p-2 text-sm text-neon-cream focus:border-neon-pink outline-none">
+                        </div>
+                        <div class="flex gap-2 items-end">
+                            <div class="flex-1">
+                                <label class="block text-[10px] uppercase tracking-wider text-neon-cream/50 mb-1">Enlace
+                                    de YouTube</label>
+                                <input type="url" id="rec-url" required
+                                    class="w-full bg-neon-navy border border-neon-cream/10 rounded p-2 text-sm text-neon-cream focus:border-neon-pink outline-none"
+                                    placeholder="https://...">
+                            </div>
+                            <button type="submit"
+                                class="bg-neon-pink text-neon-navy font-bold px-4 h-[38px] rounded hover:scale-105 transition cursor-pointer text-sm">Enviar</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VIEW: EMILYS PRIVATE (hidden by default) -->
+        <!-- ============================================== -->
+        <div id="view-emilys-private" class="hidden space-y-12 animate-fade-in">
+            <!-- Header for Emilys -->
+            <div
+                class="text-center space-y-4 py-8 relative overflow-hidden rounded-2xl border border-neon-pink/30 bg-neon-navy/80 shadow-neon-pink-glow">
+                <div class="absolute top-2 right-4 text-neon-pink/40 animate-pulse text-xs select-none">Zona de Emilys ♡
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-neon-pink font-serif">Bienvenida a tu lugar seguro,
+                    Mi reina... 💌</h2>
+                <p class="text-neon-cream/80 max-w-lg mx-auto text-sm md:text-base">
+                    Aquí pasan cosas que son solo para ti. Preparé secciones exclusivas para que disfrutes de este
+                    aniversario mi amor. Te amo muchísimo, gracias por el mejor año de mi vida
+                </p>
+                <div class="flex justify-center gap-4 text-xs font-semibold uppercase tracking-wider pt-4">
+                    <button onclick="switchEmilysSection('carousel')" id="btn-emilys-carousel"
+                        class="px-3 py-2 border-b-2 border-neon-pink text-neon-pink cursor-pointer transition">Recuerdos</button>
+                    <button onclick="switchEmilysSection('contact')" id="btn-emilys-contact"
+                        class="px-3 py-2 border-b-2 border-transparent text-neon-cream/50 hover:text-neon-cream cursor-pointer transition">Contactar
+                        a mi novio</button>
+                    <button onclick="switchEmilysSection('surprises')" id="btn-emilys-surprises"
+                        class="px-3 py-2 border-b-2 border-transparent text-neon-cream/50 hover:text-neon-cream cursor-pointer transition">Zona
+                        Privada</button>
+                </div>
+            </div>
+
+            <!-- Emilys Section: Romantic Carousel (HU-01) -->
+            <section id="emilys-section-carousel" class="space-y-6">
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold text-neon-pink">Nuestro Carrusel de Recuerdos</h3>
+                    <p class="text-neon-cream/60">Pasa las fotos para revivir nuestros instantes favoritos</p>
+                </div>
+
+                <!-- Gradient Framed Carousel -->
+                <div
+                    class="max-w-2xl mx-auto p-1.5 rounded-3xl bg-gradient-to-tr from-neon-pink to-neon-cream shadow-neon-pink-glow relative overflow-hidden group">
+                    <div class="relative aspect-[4/3] rounded-[22px] overflow-hidden bg-neon-navy">
+                        <div id="carousel-slides-container"
+                            class="w-full h-full flex transition-transform duration-500 ease-in-out">
+                            <!-- Slides dynamically rendered here -->
+                        </div>
+
+                        <!-- Nav Controls -->
+                        <button id="carousel-prev"
+                            class="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-neon-navy/60 hover:bg-neon-pink text-neon-cream hover:text-neon-navy transition backdrop-blur-sm opacity-0 group-hover:opacity-100 duration-300 cursor-pointer z-20">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                            </svg>
+                        </button>
+                        <button id="carousel-next"
+                            class="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-neon-navy/60 hover:bg-neon-pink text-neon-cream hover:text-neon-navy transition backdrop-blur-sm opacity-0 group-hover:opacity-100 duration-300 cursor-pointer z-20">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                            </svg>
+                        </button>
+
+                        <!-- Caption overlay -->
+                        <div
+                            class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-neon-navy via-neon-navy/80 to-transparent p-6 pt-16 text-center z-10 pointer-events-none">
+                            <p id="carousel-caption"
+                                class="text-neon-cream text-base sm:text-lg font-medium tracking-wide drop-shadow-md">
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Carousel Dots Indicator -->
+                <div id="carousel-dots" class="flex justify-center gap-2 mt-4">
+                    <!-- Dots dynamically rendered here -->
+                </div>
+            </section>
+
+            <!-- Emilys Section: Private Chat -->
+            <section id="emilys-section-contact" class="hidden space-y-4 max-w-2xl mx-auto w-full">
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold text-neon-pink">Contactar a mi novio</h3>
+                    <p class="text-neon-cream/60 text-sm">Chat privado solo entre tú y WuLliBer</p>
+                </div>
+                <div id="emilys-contact-root"></div>
+            </section>
+
+            <!-- Emilys Section: Private Surprises (HU-03) -->
+            <section id="emilys-section-surprises" class="hidden space-y-6">
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold text-neon-pink font-serif">Zona de Sorpresas Privadas</h3>
+                    <p class="text-neon-cream/60">Contenido exclusivo y detalles preparados con amor</p>
+                </div>
+
+                <div id="private-surprises-container"
+                    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 p-6 border border-neon-pink/20 rounded-2xl bg-neon-navy/40 backdrop-blur-sm">
+                    <!-- Surprises dynamically rendered in app.js -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VIEW: ADMIN / WULLIBER (hidden by default) -->
+        <!-- ============================================== -->
+        <div id="view-admin-panel" class="hidden space-y-8 animate-fade-in">
+            <div
+                class="flex flex-col sm:flex-row justify-between items-center gap-4 border-b border-neon-cream/10 pb-4">
+                <div class="text-center sm:text-left">
+                    <h2 class="text-3xl font-extrabold text-neon-blue">Panel de Gestión | WuLliBer</h2>
+                    <p class="text-neon-cream/60 text-sm mt-1">Administración del sitio, moderación de mensajes y carga
+                        de contenido</p>
+                </div>
+                <button id="btn-admin-logout"
+                    class="px-4 py-2 rounded border border-neon-pink text-neon-pink hover:bg-neon-pink/10 transition text-sm cursor-pointer">
+                    Cerrar Sesión
+                </button>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="border border-neon-blue/20 bg-neon-navy/60 p-4 rounded-xl">
+                    <span class="text-xs uppercase tracking-wider text-neon-cream/40 block">Pendientes Muro</span>
+                    <span id="stat-pending-congrats" class="text-3xl font-black text-neon-blue">0</span>
+                </div>
+                <div class="border border-neon-blue/20 bg-neon-navy/60 p-4 rounded-xl">
+                    <span class="text-xs uppercase tracking-wider text-neon-cream/40 block">Total Muro</span>
+                    <span id="stat-total-congrats" class="text-3xl font-black text-neon-cream">0</span>
+                </div>
+                <div class="border border-neon-blue/20 bg-neon-navy/60 p-4 rounded-xl">
+                    <span class="text-xs uppercase tracking-wider text-neon-cream/40 block">Imágenes Galería</span>
+                    <span id="stat-total-gallery" class="text-3xl font-black text-neon-cream/70">0</span>
+                </div>
+            </div>
+
+            <!-- Admin Modules Tabs -->
+            <div
+                class="flex gap-2 md:gap-4 border-b border-neon-pink/20 mb-6 overflow-x-auto whitespace-nowrap pb-3 scrollbar-thin">
+                <button onclick="switchAdminTab('moderation')" id="tab-admin-moderation"
+                    class="flex-shrink-0 px-4 py-2 border-b-2 border-neon-blue text-neon-blue font-bold text-sm cursor-pointer whitespace-nowrap transition duration-300">Moderación
+                    del Muro</button>
+                <button onclick="switchAdminTab('gallery')" id="tab-admin-gallery"
+                    class="flex-shrink-0 px-4 py-2 border-b-2 border-transparent text-neon-cream/60 hover:text-neon-cream text-sm cursor-pointer whitespace-nowrap transition duration-300">Gestionar
+                    Galería</button>
+                <button onclick="switchAdminTab('private')" id="tab-admin-private"
+                    class="flex-shrink-0 px-4 py-2 border-b-2 border-transparent text-neon-cream/60 hover:text-neon-cream text-sm cursor-pointer whitespace-nowrap transition duration-300">Gestionar
+                    Zona Privada</button>
+                <button onclick="switchAdminTab('contact')" id="tab-admin-contact"
+                    class="flex-shrink-0 px-4 py-2 border-b-2 border-transparent text-neon-cream/60 hover:text-neon-cream text-sm cursor-pointer whitespace-nowrap transition duration-300">Contactar
+                    a mi novia</button>
+                <button id="tab-manage-playlist"
+                    class="flex-shrink-0 admin-tab-btn px-4 py-2 border-b-2 border-transparent text-neon-cream/60 hover:text-neon-pink transition whitespace-nowrap text-sm cursor-pointer duration-300"
+                    onclick="switchAdminTab('playlist')">Gestionar Playlist</button>
+                <button id="tab-manage-assets"
+                    class="flex-shrink-0 admin-tab-btn px-4 py-2 border-b-2 border-transparent text-neon-cream/60 hover:text-neon-pink transition whitespace-nowrap text-sm cursor-pointer duration-300"
+                    onclick="switchAdminTab('assets')">Gestionar Diseños</button>
+            </div>
+
+            <!-- Admin Module: Moderation (HU-10) -->
+            <section id="admin-module-moderation" class="space-y-4">
+                <h3 class="text-xl font-bold text-neon-blue">Mensajes de Invitados Pendientes</h3>
+                <div id="admin-pending-congrats-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Pending cards with Approve/Reject buttons dynamically rendered -->
+                </div>
+                <div id="no-pending-congrats"
+                    class="hidden text-center py-12 border border-dashed border-neon-cream/20 rounded-xl text-neon-cream/40 select-none">
+                    No hay mensajes pendientes de moderación en este momento. ✨
+                </div>
+
+                <div class="mt-8 bg-neon-navy/50 p-6 rounded-xl border border-neon-blue/20 w-full">
+                    <h3 class="text-xl font-bold text-neon-blue mb-4">Mensajes Activos en el Muro (Públicos)</h3>
+                    <div id="admin-approved-messages-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Module: Notes & Letters has been removed -->
+
+            <!-- Admin Module: Gallery (HU-11) -->
+            <section id="admin-module-gallery" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Form to add photo -->
+                <div class="md:col-span-1 border border-neon-blue/20 bg-neon-navy/60 p-5 rounded-xl space-y-4 h-fit">
+                    <h4 class="font-bold text-lg text-neon-blue">Subir Imágenes</h4>
+                    <form id="form-manage-gallery" class="space-y-4">
+                        <div class="space-y-1">
+                            <label class="text-xs text-neon-cream/60 font-semibold" for="admin-gallery-file">Archivo(s)
+                                de Imagen</label>
+                            <input type="file" id="admin-gallery-file" accept="image/*" multiple required
+                                class="w-full bg-neon-navy border border-neon-cream/20 rounded p-2 text-sm focus:border-neon-blue focus:outline-none file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-neon-blue file:text-neon-navy cursor-pointer">
+                            <p class="text-[10px] text-neon-cream/40">JPG, PNG o WebP. Máx. 2 MB por imagen.</p>
+                        </div>
+                        <div id="admin-gallery-preview" class="hidden grid grid-cols-3 gap-2"></div>
+                        <div class="space-y-1">
+                            <label class="text-xs text-neon-cream/60 font-semibold"
+                                for="admin-gallery-caption">Descripción (opcional)</label>
+                            <input type="text" id="admin-gallery-caption" placeholder="E.g., Nuestra primera cita"
+                                class="w-full bg-neon-navy border border-neon-cream/20 rounded p-2 text-sm focus:border-neon-blue focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-2">
+                            <label class="flex items-center gap-2 cursor-pointer select-none">
+                                <input type="checkbox" id="admin-gallery-carousel" class="accent-neon-pink" checked>
+                                <span class="text-xs text-neon-cream/80">Usar en Carrusel</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer select-none">
+                                <input type="checkbox" id="admin-gallery-private" class="accent-neon-pink">
+                                <span class="text-xs text-neon-cream/80">Zona Privada</span>
+                            </label>
+                        </div>
+                        <button type="submit" id="btn-gallery-submit"
+                            class="w-full py-2 rounded bg-neon-blue text-neon-navy font-bold hover:brightness-110 transition text-sm cursor-pointer">Subir
+                            Imagen(es)</button>
+                    </form>
+                </div>
+                <!-- Gallery list -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-lg text-neon-pink">Imágenes en Galería</h4>
+                        <span class="text-[10px] text-neon-cream/40 uppercase tracking-wider">Arrastra con ↑↓ el
+                            orden</span>
+                    </div>
+                    <div id="admin-gallery-list" class="grid grid-cols-1 gap-3 max-h-[600px] overflow-y-auto pr-2">
+                        <!-- Gallery list rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Module: Private Surprises (HU-12) -->
+            <section id="admin-module-private" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Create private note -->
+                    <div class="space-y-4">
+                        <div class="border border-neon-blue/20 bg-neon-navy/60 p-5 rounded-xl space-y-4 h-fit">
+                            <h4 class="font-bold text-lg text-neon-blue">Notas para Zona Privada</h4>
+                            <p class="text-[11px] text-neon-cream/50 leading-relaxed">
+                                Crea tarjetas con el mismo diseñador del Libro de Invitados. Se guardan directamente en
+                                la Zona Privada de Emilys.
+                            </p>
+                            <button type="button" onclick="openPrivateGuestbookModal()"
+                                class="w-full py-3 rounded-xl bg-neon-pink text-white font-bold hover:brightness-110 transition shadow-neon-pink-glow cursor-pointer text-sm tracking-wide">
+                                Crear Nota para Emilys
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Private content overview -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-lg text-neon-pink">Fotos Privadas</h4>
+                                <span class="text-[10px] text-neon-cream/40">Desde Gestionar Galería → Zona
+                                    Privada</span>
+                            </div>
+                            <div id="admin-private-photos" class="grid grid-cols-2 sm:grid-cols-3 gap-3 min-h-[80px]">
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-lg text-neon-pink">Notas Privadas (Tarjetas)</h4>
+                            <div id="admin-private-notes-grid"
+                                class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 p-6 border border-neon-blue/20 rounded-2xl bg-neon-navy/40 backdrop-blur-sm min-h-[200px]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Module: Private Chat -->
+            <section id="admin-module-contact" class="hidden space-y-4 max-w-2xl mx-auto w-full">
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold text-neon-blue">Contactar a mi novia</h3>
+                    <p class="text-neon-cream/60 text-sm">Chat privado solo entre tú y Emilys</p>
+                </div>
+                <div id="admin-contact-root"></div>
+            </section>
+
+            <!-- view-manage-assets -->
+            <div id="view-manage-assets" class="admin-view-content hidden grid md:grid-cols-3 gap-6 w-full">
+
+                <div class="bg-neon-navy/50 p-6 rounded-xl border border-neon-blue/30 h-fit">
+                    <h3 class="text-xl font-bold text-neon-pink mb-4">Cargar Nuevo Activo</h3>
+                    <form id="form-upload-asset" onsubmit="handleAssetUpload(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-neon-cream/60 mb-1">Tipo de
+                                Activo</label>
+                            <select id="asset-type" required
+                                class="w-full bg-neon-navy border border-neon-cream/20 rounded p-2 text-neon-cream focus:border-neon-pink outline-none">
+                                <option value="sticker">Sticker (PNG Transparente)</option>
+                                <option value="background">Fondo de Tarjeta (WebP/JPG)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-neon-cream/60 mb-1">Nombre
+                                Identificador</label>
+                            <input type="text" id="asset-name" required
+                                placeholder="Ej. Corazón Brillante, Destellos Rosados"
+                                class="w-full bg-neon-navy border border-neon-cream/20 rounded p-2 text-neon-cream focus:border-neon-pink outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-neon-cream/60 mb-1">Seleccionar
+                                Archivo</label>
+                            <input type="file" id="asset-file" required accept="image/png, image/webp, image/jpeg"
+                                class="w-full text-sm text-neon-cream/60 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-neon-pink file:text-neon-navy file:cursor-pointer hover:file:opacity-90">
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-neon-pink text-neon-navy font-bold py-2 rounded hover:scale-[1.02] transition cursor-pointer">Subir
+                            a la Plataforma</button>
+                    </form>
+                </div>
+
+                <div class="md:col-span-2 bg-neon-navy/50 p-6 rounded-xl border border-neon-pink/20">
+                    <h3 class="text-xl font-bold text-neon-cream mb-4">Librería de Diseños Activos</h3>
+                    <div id="admin-assets-container"
+                        class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-h-[450px] overflow-y-auto pr-2 scrollbar-thin">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- view-manage-playlist -->
+            <div id="view-manage-playlist" class="admin-view-content hidden grid md:grid-cols-3 gap-6 w-full">
+
+                <div class="bg-neon-navy/50 p-6 rounded-xl border border-neon-blue/30 h-fit">
+                    <h3 class="text-xl font-bold text-neon-pink mb-4">Agregar Canción</h3>
+                    <form id="form-add-song" onsubmit="handleAddSong(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-neon-cream/60 mb-1">Título de la
+                                Canción</label>
+                            <input type="text" id="song-title" required
+                                class="w-full bg-neon-navy border border-neon-cream/20 rounded p-2 text-neon-cream focus:border-neon-pink outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-neon-cream/60 mb-1">Artista /
+                                Banda</label>
+                            <input type="text" id="song-artist" required
+                                class="w-full bg-neon-navy border border-neon-cream/20 rounded p-2 text-neon-cream focus:border-neon-pink outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-neon-cream/60 mb-1">Enlace de
+                                YouTube</label>
+                            <input type="url" id="song-url" required
+                                class="w-full bg-neon-navy border border-neon-cream/20 rounded p-2 text-neon-cream focus:border-neon-pink outline-none"
+                                placeholder="https://www.youtube.com/watch?v=...">
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-neon-blue text-neon-cream font-bold py-2 rounded hover:bg-neon-blue/80 transition cursor-pointer">Guardar
+                            en Playlist</button>
+                    </form>
+                </div>
+
+                <div class="md:col-span-2 bg-neon-navy/50 p-6 rounded-xl border border-neon-pink/20 h-fit">
+                    <h3 class="text-xl font-bold text-neon-cream mb-4">Canciones en la plataforma</h3>
+                    <div id="admin-playlist-container" class="space-y-3">
+                    </div>
+                </div>
+
+                <div class="md:col-span-3 bg-neon-navy/50 p-6 rounded-xl border border-neon-pink/30 w-full clear-both">
+                    <h3 class="text-xl font-bold text-neon-pink mb-4">Recomendaciones de los Invitados</h3>
+                    <div id="admin-recommendations-container" class="grid gap-3 w-full">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="py-6 text-center text-xs text-neon-cream/40 border-t border-neon-pink/10 bg-neon-navy mt-auto select-none">
+        <p>CrossHearts • By WuLliBer for Emilys • 05.07.2025 - 05.07.2026</p>
+    </footer>
+
+    <!-- ============================================== -->
+    <!-- GENERAL MODALS -->
+    <!-- ============================================== -->
+
+    <!-- Modal: Role Verification Login -->
+    <div id="modal-login"
+        class="fixed inset-0 bg-neon-navy/95 backdrop-blur-md flex items-center justify-center p-4 z-[100] hidden">
+        <div
+            class="border border-neon-pink/30 bg-neon-navy p-6 rounded-2xl w-full max-w-sm space-y-4 shadow-neon-pink-glow relative">
+            <button id="modal-login-close"
+                class="absolute top-4 right-4 text-neon-cream/50 hover:text-neon-pink transition cursor-pointer p-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <div class="text-center space-y-1">
+                <h3 id="modal-login-title" class="text-2xl font-bold text-neon-pink">Acceso Restringido</h3>
+                <p id="modal-login-desc" class="text-xs text-neon-cream/60">Introduce la contraseña correspondiente</p>
+            </div>
+            <form id="form-role-login" class="space-y-4">
+                <input type="hidden" id="login-role-target" value="">
+                <div>
+                    <input type="password" id="login-password-input" placeholder="••••••••" required
+                        class="w-full text-center tracking-widest text-lg bg-neon-navy/80 border border-neon-cream/20 rounded-xl p-3 focus:border-neon-pink focus:outline-none">
+                </div>
+                <div id="login-error-msg" class="text-xs text-red-500 text-center font-medium hidden">Código incorrecto.
+                    Inténtalo de nuevo.</div>
+                <button type="submit"
+                    class="w-full py-3 rounded-xl bg-neon-pink text-neon-cream font-bold hover:brightness-110 transition shadow-neon-pink-glow cursor-pointer">
+                    Verificar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Write Congratulation (Guestbook) -->
+    <div id="modal-congrats"
+        class="fixed inset-0 bg-neon-navy/90 backdrop-blur-md flex items-center justify-center p-4 z-[100] hidden overflow-y-auto">
+        <div
+            class="border border-neon-pink/30 bg-neon-navy p-6 rounded-2xl w-full max-w-2xl shadow-neon-pink-glow relative my-auto">
+            <button id="modal-congrats-close"
+                class="absolute top-4 right-4 text-neon-cream/50 hover:text-neon-pink transition cursor-pointer p-1 z-10">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <div class="text-center space-y-1 mb-5">
+                <h3 id="modal-congrats-title" class="text-2xl font-bold text-neon-pink">Felicitar a la Pareja</h3>
+                <p id="modal-congrats-desc" class="text-xs text-neon-cream/60">Tu mensaje se enviará para moderación
+                    antes de aparecer en el
+                    muro.</p>
+            </div>
+            <form id="form-guestbook">
+
+                <!-- FILA SUPERIOR: Grid 2 columnas (Inputs | Preview) -->
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+
+                    <!-- Bloque Superior Izquierdo: Nombre, Dedicatoria, Color Texto, Color Nombre -->
+                    <div class="space-y-4">
+
+                        <div class="space-y-1">
+                            <label class="text-xs text-neon-cream/60 font-semibold" for="guest-name">Tu Nombre /
+                                Relación</label>
+                            <input type="text" id="guest-name" required placeholder="E.g., Sofía (Amiga)"
+                                class="w-full bg-neon-navy border border-neon-cream/20 rounded-lg p-2.5 text-sm focus:border-neon-pink focus:outline-none">
+                        </div>
+
+                        <div class="space-y-1">
+                            <div class="flex justify-between items-center">
+                                <label class="text-xs text-neon-cream/60 font-semibold"
+                                    for="guest-message">Dedicatoria</label>
+                                <span class="text-[10px] text-neon-cream/40" id="guest-char-count">250 caracteres
+                                    máx.</span>
+                            </div>
+                            <textarea id="guest-message" required rows="3" maxlength="250"
+                                placeholder="¡Muchas felicidades en su primer año!..."
+                                class="w-full bg-neon-navy border border-neon-cream/20 rounded-lg p-2.5 text-sm focus:border-neon-pink focus:outline-none"></textarea>
+                        </div>
+
+                        <!-- Color del Texto del Mensaje -->
+                        <div class="space-y-1.5">
+                            <label class="text-xs text-neon-cream/60 font-semibold" for="text-color-input">Color del
+                                Texto del Mensaje</label>
+                            <div class="flex items-center gap-3">
+                                <input type="color" id="text-color-input" name="text-color" value="#fff6fd"
+                                    class="w-10 h-10 rounded cursor-pointer bg-transparent border-0 p-0"
+                                    oninput="updateLivePreview()">
+                                <span class="text-xs text-neon-cream/60 font-mono" id="text-color-hex">#fff6fd</span>
+                            </div>
+                        </div>
+
+                        <!-- Color del Nombre del Invitado -->
+                        <div class="space-y-1.5">
+                            <label class="text-xs text-neon-cream/60 font-semibold" for="name-color-input">Color del
+                                Nombre del Invitado</label>
+                            <div class="flex items-center gap-3">
+                                <input type="color" id="name-color-input" name="name-color" value="#ff17ca"
+                                    class="w-10 h-10 rounded cursor-pointer bg-transparent border-0 p-0"
+                                    oninput="updateLivePreview()">
+                                <span class="text-xs text-neon-cream/60 font-mono" id="name-color-hex">#ff17ca</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Bloque Superior Derecho: Vista Previa en Vivo -->
+                    <div class="flex flex-col gap-3">
+                        <p class="text-xs text-neon-cream/50 font-semibold uppercase tracking-wider">Vista Previa en
+                            Vivo</p>
+                        <!-- overflow-visible es crítico para el desbordamiento del sticker -->
+                        <div id="card-live-preview"
+                            class="min-h-[220px] h-auto w-full relative p-6 pb-8 flex flex-col justify-between overflow-visible bg-neon-navy rounded-2xl border transition-all duration-300"
+                            style="background-color: rgba(23,23,23,0.8); border-color: rgba(255,23,202,0.3);">
+                            <div id="preview-sticker-container"
+                                class="absolute w-16 h-16 pointer-events-none transition-all duration-300 hidden z-20">
+                                <img id="preview-sticker-img" src="" alt="Sticker" class="w-full h-full object-contain">
+                            </div>
+                            <p id="preview-text" class="break-words select-none font-sans text-sm italic opacity-50"
+                                style="color: #fff6fd;">"Escribe tu mensaje para ver la previsualización aquí..."</p>
+                            <span id="preview-author" class="text-xs font-bold uppercase tracking-wider mt-4 block"
+                                style="color: #ff17ca;">Nombre del Invitado</span>
+                        </div>
+                        <p class="text-[10px] text-neon-cream/30 text-center">La vista previa se actualiza en tiempo
+                            real mientras completas el formulario.</p>
+                    </div>
+
+                </div>
+
+                <!-- FILA INFERIOR: Opciones de Diseño (Ancho Completo) -->
+                <div class="border-t border-neon-pink/10 pt-5 space-y-4">
+                    <p class="text-xs text-neon-cream/50 font-semibold uppercase tracking-wider">Opciones de Diseño</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+
+                        <!-- Estilo de Fuente -->
+                        <div class="space-y-1">
+                            <label class="text-xs text-neon-cream/60 font-semibold" for="guest-font">Estilo de
+                                Fuente</label>
+                            <select id="guest-font"
+                                class="w-full bg-neon-navy border border-neon-cream/20 rounded-lg p-2.5 text-sm focus:border-neon-pink focus:outline-none text-neon-cream cursor-pointer"
+                                onchange="updateLivePreview()">
+                                <option value="font-sans">Estándar (Inter)</option>
+                                <option value="font-serif">Elegante (Playfair)</option>
+                                <option value="font-script">Manuscrita (Vibes)</option>
+                                <option value="font-roboto">Moderna (Roboto)</option>
+                                <option value="font-montserrat">Impacto (Montserrat)</option>
+                            </select>
+                        </div>
+
+                        <!-- Tamaño de Fuente -->
+                        <div class="space-y-1">
+                            <label class="text-xs text-neon-cream/60 font-semibold block" for="guest-font-size">Tamaño
+                                de Fuente (px)</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button"
+                                    onclick="document.getElementById('guest-font-size').stepDown(); updateLivePreview();"
+                                    class="px-3 py-1 bg-neon-navy border border-neon-cream/20 rounded hover:border-neon-pink text-neon-cream transition cursor-pointer font-mono font-bold">-</button>
+                                <input type="number" id="guest-font-size" value="14" min="8" max="72" step="1"
+                                    class="w-full bg-neon-navy border border-neon-cream/20 rounded-lg p-2 text-sm focus:border-neon-pink focus:outline-none text-neon-cream text-center"
+                                    oninput="updateLivePreview()">
+                                <button type="button"
+                                    onclick="document.getElementById('guest-font-size').stepUp(); updateLivePreview();"
+                                    class="px-3 py-1 bg-neon-navy border border-neon-cream/20 rounded hover:border-neon-pink text-neon-cream transition cursor-pointer font-mono font-bold">+</button>
+                            </div>
+                        </div>
+
+
+
+                        <!-- Esquina del Sticker -->
+                        <div class="space-y-1">
+                            <label class="text-xs text-neon-cream/60 font-semibold" for="guest-sticker-corner">Esquina
+                                del Sticker</label>
+                            <select id="guest-sticker-corner"
+                                class="w-full bg-neon-navy border border-neon-cream/20 rounded-lg p-2.5 text-sm focus:border-neon-pink focus:outline-none text-neon-cream cursor-pointer">
+                                <option value="top-right">↗ Superior Derecha</option>
+                                <option value="top-left">↖ Superior Izquierda</option>
+                                <option value="bottom-right">↘ Inferior Derecha</option>
+                                <option value="bottom-left">↙ Inferior Izquierda</option>
+                            </select>
+                        </div>
+
+                        <!-- Inclinación -->
+                        <div class="space-y-1">
+                            <label class="text-xs text-neon-cream/60 font-semibold block">Inclinación del
+                                Sticker</label>
+                            <label class="flex items-center gap-2 cursor-pointer mt-2.5 select-none">
+                                <div class="relative">
+                                    <input type="checkbox" id="guest-sticker-rotate" class="sr-only peer">
+                                    <div
+                                        class="w-10 h-5 bg-neon-cream/20 rounded-full peer-checked:bg-neon-pink transition duration-300">
+                                    </div>
+                                    <div
+                                        class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-all duration-300 peer-checked:translate-x-5">
+                                    </div>
+                                </div>
+                                <span class="text-xs text-neon-cream/70">Inclinado</span>
+                            </label>
+                            <div class="mt-3">
+                                <label class="block text-[10px] uppercase tracking-wider text-neon-cream/50 mb-1">
+                                    Tamaño del Sticker: <span id="sticker-size-value"
+                                        class="text-neon-pink font-bold">64px</span>
+                                </label>
+                                <input type="range" id="guest-sticker-size" min="40" max="140" value="64" step="1"
+                                    class="w-full accent-neon-pink bg-neon-navy border border-neon-cream/10 rounded cursor-pointer"
+                                    oninput="updateLivePreview()">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- SECCIÓN VISUAL (Stickers y Fondos) -->
+                    <div class="mt-6 border-t border-neon-pink/10 pt-5 space-y-4">
+                        <p class="text-xs text-neon-cream/50 font-semibold uppercase tracking-wider">Diseño Visual</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Sticker de la Tarjeta -->
+                            <div class="space-y-1">
+                                <label class="text-xs text-neon-cream/60 font-semibold block">Sticker de la
+                                    Tarjeta</label>
+                                <div id="guest-sticker-container"
+                                    class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-[120px] overflow-y-auto pr-1 scrollbar-thin">
+                                    <label
+                                        class="flex flex-col items-center justify-between gap-1 bg-neon-navy/60 p-2 rounded border border-neon-cream/20 cursor-pointer text-[10px] text-center hover:border-neon-pink/50 transition opacity-80 hover:opacity-100">
+                                        <input type="radio" name="card-sticker" value="none" checked
+                                            onchange="updateLivePreview()" class="hidden peer">
+                                        <div
+                                            class="w-8 h-8 flex items-center justify-center text-neon-cream/40 peer-checked:text-neon-pink bg-black/20 rounded-md ring-1 ring-transparent peer-checked:ring-neon-pink transition">
+                                            🚫</div>
+                                        <span class="peer-checked:text-neon-pink font-semibold mt-1">Ninguno</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Fondo de la Tarjeta -->
+                            <div class="space-y-2">
+                                <label class="text-xs text-neon-cream/60 font-semibold">Fondo de la Tarjeta</label>
+                                <div id="guest-bg-container"
+                                    class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[120px] overflow-y-auto pr-1 scrollbar-thin">
+                                    <!-- Populated dynamically by updateGuestbookFormOptions() -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="modal-congrats-submit"
+                        class="w-full py-3 rounded-xl bg-neon-pink text-white font-bold hover:brightness-110 transition shadow-neon-pink-glow cursor-pointer text-sm tracking-wide mt-2">
+                        Enviar Felicitación
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: View Letter Details (Emilys) -->
+    <div id="modal-letter"
+        class="fixed inset-0 bg-neon-navy/95 backdrop-blur-md flex items-center justify-center p-4 z-[100] hidden">
+        <!-- Opened Letter Envelope Container -->
+        <div class="border border-neon-pink/30 bg-[#fff6fd] text-neon-cream p-6 md:p-8 rounded-2xl w-full max-w-xl space-y-6 shadow-neon-pink-glow relative overflow-hidden transform duration-500 scale-95"
+            id="letter-content-box">
+            <!-- Decorative logo and date -->
+            <div class="absolute top-4 right-6 text-neon-cream/40 font-bold text-xs select-none">05.07</div>
+            <button id="modal-letter-close"
+                class="absolute top-4 left-4 text-neon-cream/50 hover:text-neon-pink transition cursor-pointer p-1">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+            </button>
+            <div class="pt-6 space-y-4 text-justify select-text">
+                <h3 id="modal-letter-title"
+                    class="text-3xl font-semibold text-neon-cream border-b border-neon-cream/10 pb-2 mb-4 font-serif text-center">
+                    Querida Emilys...</h3>
+                <div id="modal-letter-body"
+                    class="whitespace-pre-line text-neutral-800 font-serif text-lg leading-relaxed max-h-[50vh] overflow-y-auto pr-2 scrollbar-thin">
+                    <!-- Letter text will be loaded here -->
+                </div>
+            </div>
+            <div
+                class="text-center font-script text-4xl pt-4 border-t border-neon-cream/10 text-neon-cream/80 select-none">
+                Con todo mi amor, WuLliBer. ❤️
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox for Gallery Photos -->
+    <div id="modal-lightbox"
+        class="fixed inset-0 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 z-[100] hidden">
+        <button id="modal-lightbox-close" type="button" aria-label="Cerrar"
+            class="absolute top-4 right-4 z-20 flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-neon-pink text-white hover:text-white border border-white/30 hover:border-neon-pink transition cursor-pointer backdrop-blur-sm">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span class="text-sm font-semibold">Salir</span>
+        </button>
+        <div id="lightbox-backdrop-inner"
+            class="max-w-4xl w-full max-h-[85vh] flex flex-col items-center justify-center gap-4 relative z-10">
+            <img id="lightbox-img" src="" alt="Zoom"
+                class="max-w-full max-h-[75vh] object-contain rounded-lg border border-neon-pink/40 shadow-neon-pink-glow">
+            <p id="lightbox-caption"
+                class="text-white text-base sm:text-lg font-medium text-center px-4 py-2 max-w-2xl leading-relaxed"></p>
+        </div>
+    </div>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
