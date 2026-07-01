@@ -166,6 +166,55 @@ async function initApp() {
     }
 }
 
+// --- POP-UP Y SKELETONS PERSONALIZADOS ---
+// [Seguro] Control dinámico de apertura del Pop-up con el esquema estético de la web
+function showCustomModal(title, message, icon = '💿') {
+    const modal = document.getElementById('custom-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMessage = document.getElementById('modal-message');
+    const modalIcon = document.getElementById('modal-icon');
+
+    if (!modal || !modalTitle || !modalMessage) return;
+
+    modalIcon.innerText = icon;
+    modalTitle.innerText = title;
+    modalMessage.innerText = message;
+
+    // Cambiar clases para mostrar con flex y animación suave
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+
+function closeCustomModal() {
+    const modal = document.getElementById('custom-modal');
+    if (modal) {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+    }
+}
+
+// [Seguro] Generar la estructura de carga falsa (Skeleton Animation) adaptada al tamaño del muro
+function injectGuestbookSkeleton(containerId, count = 3) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    // Replica la estructura de las tarjetas reales pero con bloques opacos animados
+    const skeletonHTML = Array(count).fill(0).map(() => `
+        <div class="min-h-[160px] h-auto p-5 rounded-2xl border border-neon-pink/30 bg-black/20 animate-pulse flex flex-col justify-between overflow-visible">
+            <div class="space-y-3">
+                <div class="h-4 bg-neon-cream/20 rounded w-3/4"></div>
+                <div class="h-3 bg-neon-cream/15 rounded w-5/6"></div>
+                <div class="h-3 bg-neon-cream/15 rounded w-1/2"></div>
+            </div>
+            <div class="space-y-2 mt-4">
+                <div class="h-3 bg-neon-pink/30 rounded w-1/3"></div>
+            </div>
+        </div>
+    `).join('');
+
+    container.innerHTML = skeletonHTML;
+}
+
 // --- SISTEMA DE TOASTS ---
 function showToast(message, type = 'pink') {
     const toast = document.createElement('div');
@@ -978,16 +1027,31 @@ function createGuestbookCardElement(c, index = 0) {
 
 
 
-async function renderGuestbook() {
+async function loadPublicGuestbook() {
+    const container = document.getElementById('guestbook-container');
+    if (!container) return;
+
+    // 1. Mostrar siluetas inmediatamente al invocar el método, antes de cualquier await
+    injectGuestbookSkeleton('guestbook-container', 3);
+
     if (loadedAssetsMemory.length === 0) {
         await updateGuestbookFormOptions();
     }
-    const container = document.getElementById('guestbook-container');
-    container.innerHTML = '';
 
-    const approved = cachedCongrats.filter(c => !c.is_private);
+    const { data: approvedMessages, error } = await supabaseClient
+        .from('guestbook')
+        .select('*')
+        .eq('is_approved', true)
+        .eq('is_private', false)
+        .order('created_at', { ascending: false });
 
-    if (approved.length === 0) {
+    if (error) {
+        container.innerHTML = `<p class="text-neon-pink text-center py-4 text-xs">Error al cargar el libro de invitados.</p>`;
+        return;
+    }
+
+    // 2. Reemplazar los skeletons con las tarjetas reales de los invitados
+    if (approvedMessages.length === 0) {
         container.innerHTML = `
             <div class="col-span-full text-center py-12 border border-dashed border-neon-cream/20 rounded-2xl text-neon-cream/40">
                 Aún no hay felicitaciones. ¡Sé el primero en dejar un mensaje!
@@ -995,10 +1059,15 @@ async function renderGuestbook() {
         `;
         return;
     }
-
-    approved.forEach((c, index) => {
+    
+    container.innerHTML = '';
+    approvedMessages.forEach((c, index) => {
         container.appendChild(createGuestbookCardElement(c, index));
     });
+}
+
+async function renderGuestbook() {
+    await loadPublicGuestbook();
 }
 
 // Modal de Felicitación / Nota Privada
@@ -1125,6 +1194,7 @@ async function handleCongratsSubmit(e) {
         await loadInitialData();
 
         document.getElementById('form-guestbook').reset();
+        if (typeof updateLivePreview === 'function') updateLivePreview(); // Reset de vista previa
         closeCongratsModal();
 
         if (isPrivate) {
@@ -1132,7 +1202,12 @@ async function handleCongratsSubmit(e) {
             if (currentAdminModule === 'private') loadAdminPrivate();
             if (currentRole === 'emilys') renderEmilysSurprises();
         } else {
-            showToast('¡Mensaje enviado! Aparecerá cuando WuLliBer lo apruebe. ❤️');
+            // Desplegar advertencia regulada de moderación
+            showCustomModal(
+                '¡Nota Recibida! ', 
+                'Tu dedicatoria ha sido registrada correctamente. Para mantener la seguridad de la zona privada, el mensaje le llegará primero al novio para su moderación; una vez aprobado, aparecerá en la sección de notas.',
+                '💌'
+            );
         }
     } catch (err) {
         console.error("Error al enviar felicitación:", err);
@@ -2797,8 +2872,14 @@ async function handleRecommendSong(event) {
     if (error) {
         showToast('Error al enviar la recomendación: ' + error.message, 'pink');
     } else {
-        showToast('¡Gracias! Tu recomendación ha sido enviada al novio WuLliBer.', 'blue');
         document.getElementById('form-recommend-song').reset();
+
+        // Desplegar advertencia regulada para la música
+        showCustomModal(
+            'Canción Propuesta ', 
+            'Tu sugerencia musical ha sido enviada. Le llegará directamente al novio para su revisión técnica antes de ser indexada e inyectada oficialmente en la playlist de aniversario.',
+            '💿'
+        );
     }
 }
 
